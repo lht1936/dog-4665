@@ -479,6 +479,7 @@ struct Index {
                     Text(keyword)
                       .fontSize(12)
                       .padding({ left: 10, right: 4, top: 4, bottom: 4 })
+                      .fontColor('#4CAF50')
 
                     Text('×')
                       .fontSize(12)
@@ -488,7 +489,6 @@ struct Index {
                       })
                   }
                   .backgroundColor('#E8F5E9')
-                  .fontColor('#4CAF50')
                   .borderRadius(12)
                   .margin({ right: 8, top: 8 })
                 })
@@ -849,11 +849,11 @@ struct Index {
       .padding(20)
       .backgroundColor('#FFFFFF')
       .borderRadius(16)
+      .align(Alignment.Center)
     }
     .width('100%')
     .height('100%')
     .backgroundColor('#80000000')
-    .justifyContent(FlexAlign.Center)
   }
 
   @Builder
@@ -912,11 +912,11 @@ struct Index {
       .padding(20)
       .backgroundColor('#FFFFFF')
       .borderRadius(16)
+      .align(Alignment.Center)
     }
     .width('100%')
     .height('100%')
     .backgroundColor('#80000000')
-    .justifyContent(FlexAlign.Center)
   }
 
   @Builder
@@ -956,10 +956,10 @@ struct Index {
       .padding(20)
       .backgroundColor('#FFFFFF')
       .borderRadius(16)
+      .align(Alignment.Center)
     }
     .width('100%')
     .height('100%')
     .backgroundColor('#80000000')
-    .justifyContent(FlexAlign.Center)
   }
 }

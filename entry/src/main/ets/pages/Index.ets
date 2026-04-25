@@ -795,165 +795,171 @@ struct Index {
 
   @Builder
   addBookDialog() {
-    Column() {
-      Text('添加书籍')
-        .fontSize(18)
-        .fontWeight(FontWeight.Bold)
-        .margin({ bottom: 16 })
+    Stack() {
+      Column() {
+        Text('添加书籍')
+          .fontSize(18)
+          .fontWeight(FontWeight.Bold)
+          .margin({ bottom: 16 })
 
-      TextInput({ placeholder: '书名' })
-        .width('100%')
-        .height(44)
-        .margin({ bottom: 8 })
-        .onChange((value: string) => {
-          this.newBookTitle = value;
-        })
-
-      TextInput({ placeholder: '作者' })
-        .width('100%')
-        .height(44)
-        .margin({ bottom: 8 })
-        .onChange((value: string) => {
-          this.newBookAuthor = value;
-        })
-
-      TextInput({ placeholder: '总页数' })
-        .width('100%')
-        .height(44)
-        .margin({ bottom: 16 })
-        .type(InputType.Number)
-        .onChange((value: string) => {
-          this.newBookPages = value;
-        })
-
-      Row() {
-        Button('取消')
-          .layoutWeight(1)
-          .margin({ right: 8 })
-          .onClick(() => {
-            this.isAddBookDialogOpen = false;
-            this.newBookTitle = '';
-            this.newBookAuthor = '';
-            this.newBookPages = '';
+        TextInput({ placeholder: '书名' })
+          .width('100%')
+          .height(44)
+          .margin({ bottom: 8 })
+          .onChange((value: string) => {
+            this.newBookTitle = value;
           })
 
-        Button('添加')
-          .layoutWeight(1)
-          .onClick(() => {
-            this.addBook();
+        TextInput({ placeholder: '作者' })
+          .width('100%')
+          .height(44)
+          .margin({ bottom: 8 })
+          .onChange((value: string) => {
+            this.newBookAuthor = value;
           })
+
+        TextInput({ placeholder: '总页数' })
+          .width('100%')
+          .height(44)
+          .margin({ bottom: 16 })
+          .type(InputType.Number)
+          .onChange((value: string) => {
+            this.newBookPages = value;
+          })
+
+        Row() {
+          Button('取消')
+            .layoutWeight(1)
+            .margin({ right: 8 })
+            .onClick(() => {
+              this.isAddBookDialogOpen = false;
+              this.newBookTitle = '';
+              this.newBookAuthor = '';
+              this.newBookPages = '';
+            })
+
+          Button('添加')
+            .layoutWeight(1)
+            .onClick(() => {
+              this.addBook();
+            })
+        }
       }
+      .width('85%')
+      .padding(20)
+      .backgroundColor('#FFFFFF')
+      .borderRadius(16)
     }
-    .width('85%')
-    .padding(20)
-    .backgroundColor('#FFFFFF')
-    .borderRadius(16)
+    .width('100%')
+    .height('100%')
+    .backgroundColor('#80000000')
+    .justifyContent(FlexAlign.Center)
   }
-  .width('100%')
-  .height('100%')
-  .backgroundColor('#80000000')
-  .justifyContent(FlexAlign.Center)
 
   @Builder
   addExcerptDialog() {
-    Column() {
-      Text('添加摘录')
-        .fontSize(18)
-        .fontWeight(FontWeight.Bold)
-        .margin({ bottom: 16 })
+    Stack() {
+      Column() {
+        Text('添加摘录')
+          .fontSize(18)
+          .fontWeight(FontWeight.Bold)
+          .margin({ bottom: 16 })
 
-      TextArea({ placeholder: '摘录内容' })
-        .width('100%')
-        .height(100)
-        .margin({ bottom: 8 })
-        .onChange((value: string) => {
-          this.newExcerptContent = value;
-        })
-
-      TextInput({ placeholder: '页码（可选）' })
-        .width('100%')
-        .height(44)
-        .margin({ bottom: 8 })
-        .type(InputType.Number)
-        .onChange((value: string) => {
-          this.newExcerptPage = value;
-        })
-
-      TextInput({ placeholder: '主题标签，用逗号分隔（可选）' })
-        .width('100%')
-        .height(44)
-        .margin({ bottom: 16 })
-        .onChange((value: string) => {
-          this.newExcerptThemes = value;
-        })
-
-      Row() {
-        Button('取消')
-          .layoutWeight(1)
-          .margin({ right: 8 })
-          .onClick(() => {
-            this.isAddExcerptDialogOpen = false;
-            this.newExcerptContent = '';
-            this.newExcerptPage = '';
-            this.newExcerptThemes = '';
+        TextArea({ placeholder: '摘录内容' })
+          .width('100%')
+          .height(100)
+          .margin({ bottom: 8 })
+          .onChange((value: string) => {
+            this.newExcerptContent = value;
           })
 
-        Button('添加')
-          .layoutWeight(1)
-          .onClick(() => {
-            this.addExcerpt();
+        TextInput({ placeholder: '页码（可选）' })
+          .width('100%')
+          .height(44)
+          .margin({ bottom: 8 })
+          .type(InputType.Number)
+          .onChange((value: string) => {
+            this.newExcerptPage = value;
           })
+
+        TextInput({ placeholder: '主题标签，用逗号分隔（可选）' })
+          .width('100%')
+          .height(44)
+          .margin({ bottom: 16 })
+          .onChange((value: string) => {
+            this.newExcerptThemes = value;
+          })
+
+        Row() {
+          Button('取消')
+            .layoutWeight(1)
+            .margin({ right: 8 })
+            .onClick(() => {
+              this.isAddExcerptDialogOpen = false;
+              this.newExcerptContent = '';
+              this.newExcerptPage = '';
+              this.newExcerptThemes = '';
+            })
+
+          Button('添加')
+            .layoutWeight(1)
+            .onClick(() => {
+              this.addExcerpt();
+            })
+        }
       }
+      .width('85%')
+      .padding(20)
+      .backgroundColor('#FFFFFF')
+      .borderRadius(16)
     }
-    .width('85%')
-    .padding(20)
-    .backgroundColor('#FFFFFF')
-    .borderRadius(16)
+    .width('100%')
+    .height('100%')
+    .backgroundColor('#80000000')
+    .justifyContent(FlexAlign.Center)
   }
-  .width('100%')
-  .height('100%')
-  .backgroundColor('#80000000')
-  .justifyContent(FlexAlign.Center)
 
   @Builder
   addThoughtDialog() {
-    Column() {
-      Text('添加感想')
-        .fontSize(18)
-        .fontWeight(FontWeight.Bold)
-        .margin({ bottom: 16 })
+    Stack() {
+      Column() {
+        Text('添加感想')
+          .fontSize(18)
+          .fontWeight(FontWeight.Bold)
+          .margin({ bottom: 16 })
 
-      TextArea({ placeholder: '感想内容' })
-        .width('100%')
-        .height(120)
-        .margin({ bottom: 16 })
-        .onChange((value: string) => {
-          this.newThoughtContent = value;
-        })
-
-      Row() {
-        Button('取消')
-          .layoutWeight(1)
-          .margin({ right: 8 })
-          .onClick(() => {
-            this.isAddThoughtDialogOpen = false;
-            this.newThoughtContent = '';
+        TextArea({ placeholder: '感想内容' })
+          .width('100%')
+          .height(120)
+          .margin({ bottom: 16 })
+          .onChange((value: string) => {
+            this.newThoughtContent = value;
           })
 
-        Button('添加')
-          .layoutWeight(1)
-          .onClick(() => {
-            this.addThought();
-          })
+        Row() {
+          Button('取消')
+            .layoutWeight(1)
+            .margin({ right: 8 })
+            .onClick(() => {
+              this.isAddThoughtDialogOpen = false;
+              this.newThoughtContent = '';
+            })
+
+          Button('添加')
+            .layoutWeight(1)
+            .onClick(() => {
+              this.addThought();
+            })
+        }
       }
+      .width('85%')
+      .padding(20)
+      .backgroundColor('#FFFFFF')
+      .borderRadius(16)
     }
-    .width('85%')
-    .padding(20)
-    .backgroundColor('#FFFFFF')
-    .borderRadius(16)
+    .width('100%')
+    .height('100%')
+    .backgroundColor('#80000000')
+    .justifyContent(FlexAlign.Center)
   }
-  .width('100%')
-  .height('100%')
-  .backgroundColor('#80000000')
-  .justifyContent(FlexAlign.Center)
 }
